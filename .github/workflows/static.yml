@@ -8,6 +8,8 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -31,13 +33,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build static blog from released GAMA posts
+        run: |
+          mkdir _site
+          cp *.html *.css *.js *.webp *.jpg *.png robots.txt _site/
+          curl --fail --silent --show-error --retry 2 --max-time 30 --max-filesize 5000000 https://losbuenos.com.br/clientes/portal/gama/data.json -o "$RUNNER_TEMP/gama.json"
+          cd _site
+          python3 ../montar.py "$RUNNER_TEMP/gama.json"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
