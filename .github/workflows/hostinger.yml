@@ -1,0 +1,55 @@
+name: Publicar GAMA na Hostinger
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hostinger.yml']
+  schedule:
+    - cron: '38 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: gama-hostinger
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Usar a versão liberada ou promover a prévia manualmente
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_SHA"
+          if git show-ref --verify --quiet refs/remotes/origin/hostinger; then
+            if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+              src=$(git log -1 --format=%s origin/hostinger | sed -n 's/^GAMA site \([0-9a-f]\{40\}\)$/\1/p')
+              [[ "$src" =~ ^[0-9a-f]{40}$ ]]
+              git merge-base --is-ancestor "$src" origin/main
+              git checkout --detach "$src"
+            fi
+          else
+            [[ "$GITHUB_EVENT_NAME" != schedule ]]
+          fi
+          echo "SOURCE_SHA=$src" >> "$GITHUB_ENV"
+      - name: Montar HTML e validar a produção
+        run: |
+          curl -fsSL --retry 3 --max-time 30 --max-filesize 5000000 https://losbuenos.com.br/clientes/portal/gama/data.json -o "$RUNNER_TEMP/gama.json"
+          python3 producao.py "$RUNNER_TEMP/gama.json"
+      - name: Atualizar apenas a branch hostinger
+        run: |
+          set -euo pipefail
+          git config user.name 'GAMA Pages'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f _site
+          tree=$(git write-tree --prefix=_site/)
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/hostinger; then
+            if [[ "$tree" == "$(git rev-parse origin/hostinger^{tree})" && "$(git log -1 --format=%s origin/hostinger)" == "GAMA site $SOURCE_SHA" ]]; then exit 0; fi
+            parent=(-p origin/hostinger)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "GAMA site $SOURCE_SHA")
+          git push origin "$commit:refs/heads/hostinger"
