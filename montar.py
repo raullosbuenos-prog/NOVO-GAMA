@@ -34,7 +34,7 @@ page('index.html','Contabilidade para construção civil em Londrina','Escritura
 <section class="pair"><div><small>Simulador de imóveis</small><h2>Quanto muda no aluguel ou na venda?</h2></div><div><p>Compare estimativas de IBS e CBS para o seu imóvel ao longo da transição tributária.</p><a class="btn" href="simulador.html">Abrir simulador ↗</a></div></section>
 ''')
 covers={
- 'reforma-tributaria-prorrogada':'reforma-imoveis.webp',
+ 'reforma-tributaria-prorrogada':'prazos-01.webp',
  'reforma-tributaria-construcao-civil-2027':'post108.webp',
  'creditos-pis-cofins':'post109.webp',
  'escala-obra':'post29.webp',
@@ -47,6 +47,16 @@ def post(slug,title,day,tag,desc,body,img='obra1.webp'):
  when=date.fromisoformat(day).strftime('%d/%m/%Y')
  page(file,title,desc,f'<article><a href="blog.html">← Blog da GAMA</a><h1>{esc(title)}</h1><small>{esc(tag)} · {when}</small><div class="opening"><img src="{img}" alt="Arte da GAMA sobre {esc(tag)}"><p class="lead">{esc(desc)}</p></div>{body}<aside>Quer conversar sobre o seu caso?<br><a href="{wa}">WhatsApp da GAMA ↗</a> · <a href="{ig}">Instagram ↗</a></aside></article>',day,img)
  posts.append((day,f'<a class="entry" href="{file}"><img src="{img}" loading="lazy" alt=""><div><small>{esc(tag)} · {when}</small><h3>{esc(title)} <span aria-hidden="true">→</span></h3><p>{esc(desc)}</p></div></a>'))
+post('guias-fim-de-ano-2026','Guias de fim de ano. O que conferir até 30 de dezembro de 2026?','2026-12-29','Agenda fiscal','Quarta-feira, 30 de dezembro, é o último dia de expediente bancário regular de 2026. Confira as guias que vencem no fechamento do mês e reserve tempo para autorizar os pagamentos.','''
+<h2>O que muda no dia 31?</h2>
+<p>Segundo a Procuradoria-Geral da Fazenda Nacional (PGFN), em 31 de dezembro não haverá adesão a editais, formalização de parcelamentos ou emissão de novas guias no órgão. As unidades funcionarão somente até as 13h, conforme a rotina de atendimento de cada local.</p>
+<h2>Como revisar os pagamentos da empresa</h2>
+<ol><li><strong>Liste os vencimentos.</strong> Confira as parcelas de acordos e os documentos de arrecadação da empresa, incluindo DARF, DAS, DAE e GPS, conforme o caso.</li><li><strong>Emita as guias com antecedência.</strong> Verifique o CNPJ, o período de apuração, o número da parcela, o valor e a data indicada em cada documento.</li><li><strong>Confira a autorização no banco.</strong> Se o pagamento depender de uma segunda assinatura, combine o horário com o responsável. Verifique também o limite disponível.</li><li><strong>Confirme o débito.</strong> Confira o extrato e guarde o comprovante com a guia correspondente. Um agendamento ainda pode estar pendente de execução.</li></ol>
+<h2>É preciso antecipar as guias de janeiro?</h2>
+<p>O aviso trata do fechamento de dezembro. Para as obrigações de janeiro, siga o vencimento de cada documento. Se houver divergência entre o sistema e a guia, consulte a contabilidade antes de pagar.</p>
+<p>Se a empresa tem várias filiais, classifique os pagamentos por CNPJ e identifique quem vai conferir cada baixa. Assim, o financeiro consegue localizar uma parcela pendente antes do encerramento bancário.</p>
+<p>Consulte o <a href="https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/atencao-ao-vencimento-dos-boletos-na-ultima-semana-do-ano">aviso oficial da PGFN de 28 de dezembro</a>.</p>
+''','guias-30-12.webp')
 post('reforma-tributaria-prorrogada','Reforma tributária adiada para março de 2027. O que muda para construtoras e incorporadoras?','2026-12-29','Reforma tributária','Uma unidade vendida em dezembro pode gerar parcelas em janeiro, fevereiro e março. Com a mudança na cobrança, como saber o que já foi tributado e quais datas manter no fechamento?','''
 <p>Comece pelo contrato e pela escrituração da venda. O extrato bancário mostra quando o dinheiro entrou. Para saber se aquela parcela já integrou a base de um tributo, a equipe fiscal precisa localizar a operação que deu origem ao pagamento e conferir o regime aplicado ao empreendimento.</p>
 <aside><strong>O que mudou em 21 de dezembro?</strong><p>O ministro Dias Toffoli, do STF, homologou o acordo nas ADIs 8.053 e 8.071. A cobrança da Contribuição sobre Bens e Serviços (CBS), das novas alíquotas do Imposto sobre Bens e Serviços (IBS) e do Imposto Seletivo ficou para <strong>1º de março de 2027</strong>.</p><p>Segundo a AGU, a decisão teve efeito imediato e alcance nacional, com previsão de referendo pelo Plenário. A mudança se refere a essa etapa da cobrança. Para alterar outra data, confira a regra específica da obrigação.</p></aside>
@@ -79,7 +89,9 @@ post('reforma-tributaria-prorrogada','Reforma tributária adiada para março de 
 <h2>Emissão de notas e recebimentos</h2>
 <p>Faça um teste no sistema com um contrato real em ambiente de homologação. Para a nota de alienação de bens imóveis (NF-e ABI), confira se o emissor consegue identificar a unidade, recuperar a nota original e vincular os pagamentos quando a operação exigir esse registro.</p>
 <p>Na locação, simule um aluguel de fevereiro pago em março. Confira a competência, o recebimento e a obrigação de emitir a NFS-e no sistema aplicável. Consulte o calendário específico do documento antes de alterar a rotina de emissão.</p>
-<h2>Estoques e créditos anteriores</h2>
+<h2>Inventário de 31/12/2026 e crédito presumido de CBS</h2>
+<p>O que está no estoque da empresa no fechamento de dezembro? Compare a contagem física com as notas de entrada e as saídas por requisição. Separe os bens de terceiros e identifique as compras nacionais e as importações.</p>
+<p>Para bens elegíveis adquiridos no mercado nacional, o percentual previsto é de <strong>9,25%</strong>. Imóveis e bens do ativo imobilizado ficam de fora. Para importados, o cálculo segue regra própria. Confira os <a href="https://www.in.gov.br/web/dou/-/decreto-n-12.955-de-29-de-abril-de-2026-702415229">arts. 605 a 609 do Decreto nº 12.955/2026</a> antes de calcular o crédito.</p>
 <p>O art. 381 prevê hipóteses de crédito presumido de CBS para determinados bens em estoque. A análise depende do regime da empresa e do tratamento da aquisição. Para cada item, registre a quantidade, a nota de entrada, a destinação e os créditos já apropriados.</p>
 <p>Separe o material ainda no almoxarifado daquele já incorporado à obra. Uma compra de aço, por exemplo, pode ter sido parcialmente consumida até dezembro. A nota registra a compra total, enquanto as requisições de material mostram o que saiu do estoque.</p>
 <p>Em outra conciliação, compare os <a href="creditos-pis-cofins.html">saldos de PIS e Cofins</a> com compensações, ressarcimentos e estornos. Isso ajuda a evitar que o orçamento conte duas vezes com o mesmo valor.</p>
